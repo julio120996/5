@@ -84,17 +84,25 @@ async function abrir() {
 
 /* Video de fondo: arranca con el proyecto y sigue hasta el final */
 const fondo = $('fondo'), btnMus = $('btnMus');
-let silenciado = false;
+let silenciado = false, quiere = true;   // quiere = el video debe estar corriendo
 fondo.volume = 0.5;
 fondo.addEventListener('error', () => console.error('No se pudo cargar video/fondo.mp4 (revisa la ruta y el nombre)'));
 fondo.addEventListener('volumechange', () => btnMus.classList.toggle('off', fondo.muted));
 function videoOn(on) {
+  quiere = on;
   $('fondoWrap').classList.toggle('ver', on); btnMus.hidden = !on;
   if (on) fondo.play().catch(e => console.error('Video:', e));
   else setTimeout(() => { if (!$('fondoWrap').classList.contains('ver')) fondo.pause(); }, 3000);
 }
 fondo.muted = true;                       // el navegador solo permite arrancar en silencio
 videoOn(true);                            // empieza junto con el proyecto
+// Si el celular pausa el video por su cuenta, se reanuda (si no deja con sonido, sigue en silencio)
+function reanudar() {
+  if (!quiere || document.hidden || !fondo.paused || fondo.ended) return;
+  fondo.play().catch(() => { fondo.muted = true; fondo.play().catch(() => {}); });
+}
+fondo.addEventListener('pause', () => setTimeout(reanudar, 400));
+document.addEventListener('visibilitychange', reanudar);
 // el sonido solo se puede activar tras un clic o toque completo (pointerdown no cuenta en celular)
 function activarSonido() {
   if (silenciado) return;
