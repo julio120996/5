@@ -120,7 +120,7 @@ function subirCarta(on) {
   $('carta').classList.toggle('sube', on); document.body.classList.toggle('audio', on);
   setTimeout(() => { $('carta').scrollTop = $('carta').scrollHeight; }, 850);   // deja a la vista firma y botón
 }
-v.addEventListener('playing', () => { btn.textContent = 'Pausar'; fondo.volume = 0.08; videoOn(true); subirCarta(true); });
-v.addEventListener('pause', () => { if (!v.ended) btn.textContent = 'Seguir escuchando'; fondo.volume = 0.5; });
-v.addEventListener('ended', () => { btn.textContent = 'Escuchar otra vez'; fondo.volume = 0.5; subirCarta(false); });
+v.addEventListener('playing', () => { btn.textContent = 'Pausar'; fondo.muted = true; videoOn(true); subirCarta(true); });   // el video sigue, pero en silencio
+v.addEventListener('pause', () => { if (!v.ended) btn.textContent = 'Seguir escuchando'; if (!silenciado) fondo.muted = false; });
+v.addEventListener('ended', () => { btn.textContent = 'Escuchar otra vez'; if (!silenciado) fondo.muted = false; subirCarta(false); });
 btn.onclick = () => { if (v.paused) v.play().catch(e => console.error('Audio:', e)); else v.pause(); };
