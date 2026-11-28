@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Para Milagros</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;1,400&family=Great+Vibes&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="fondoWrap"><video id="fondo" src="video/fondo.mp4" loop playsinline preload="auto"></video></div>
+<canvas id="c"></canvas>
+<p id="frase"></p>
+<h1 id="nombre">Milagros</h1>
+<button id="rollo" class="oculto" aria-label="Jala el hilo"><i class="lazo"></i></button>
+<p id="pista" class="oculto">Jala el hilo rojo</p>
+<button id="btnMus" hidden aria-label="Sonido del video">♪</button>
+
+<section id="carta" class="oculto">
+  <h2>Para Milagros</h2>
+  <div id="texto"></div>
+  <p id="firma"></p>
+  <audio id="voz" src="audio/mensaje.mp3" preload="auto"></audio>
+  <button id="btnVoz" hidden>Tengo algo más que decirte</button>
+</section>
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,52 @@
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;overflow:hidden;touch-action:none;color:#fbefdc;
+  background:radial-gradient(ellipse at 50% 40%,#2a0010,#08000a 70%);
+  font-family:'Cormorant Garamond',Georgia,serif}
+canvas{position:fixed;inset:0}
+.oculto{opacity:0;pointer-events:none}
+#frase{position:fixed;top:14%;width:100%;text-align:center;font-style:italic;
+  font-size:clamp(1.3rem,4.5vw,2rem);opacity:0;transition:opacity 1.2s}
+#frase.v{opacity:1}
+#nombre{position:fixed;top:50%;left:50%;translate:-50% -50%;font:400 clamp(3.5rem,16vw,8rem) 'Great Vibes',cursive;
+  color:#ff3b6b;text-shadow:0 0 12px #ff2a5f,0 0 40px #c4003a;opacity:0;transition:opacity 2.5s,scale 1s;scale:.9}
+#nombre.v{opacity:1;scale:1}
+#rollo{position:fixed;top:62%;left:50%;translate:-50% 0;width:min(70vw,340px);height:84px;border:0;border-radius:14px;
+  background:linear-gradient(#f6e6c8,#e4cfa6 50%,#f6e6c8);box-shadow:0 8px 30px #000a;cursor:grab;
+  transition:opacity 1.5s,transform .9s}
+#rollo.ver,#pista.ver{opacity:1;pointer-events:auto}
+#rollo .lazo{position:absolute;left:50%;top:-4px;bottom:-4px;width:14px;translate:-50% 0;background:#e0123f;
+  box-shadow:0 0 14px #ff2a5f;border-radius:4px;transition:transform .8s,opacity .8s}
+#rollo .lazo::before,#rollo .lazo::after{content:"";position:absolute;top:50%;width:26px;height:26px;border:5px solid #e0123f;border-radius:50%}
+#rollo .lazo::before{right:6px;translate:0 -50%}
+#rollo .lazo::after{left:6px;translate:0 -50%}
+#rollo.abre{transform:scaleX(1.25);animation:tiembla .4s 2}
+#rollo.abre .lazo{transform:scaleY(0);opacity:0}
+@keyframes tiembla{50%{translate:-50% 6px}}
+#pista{position:fixed;top:calc(62% + 105px);width:100%;text-align:center;font-style:italic;color:#ff9db5;
+  transition:opacity 1.5s;animation:lat 2s infinite}
+@keyframes lat{50%{letter-spacing:3px}}
+#carta{position:fixed;top:50%;left:50%;translate:-50% -50%;width:min(90vw,520px);max-height:82vh;overflow:auto;
+  touch-action:pan-y;padding:34px 30px;background:#fbefdc;color:#4a2530;border-radius:6px;
+  box-shadow:0 0 60px #ff2a5f55;transition:opacity 1.5s}
+#carta.ver{opacity:1;pointer-events:auto}
+#carta h2{font:400 2.6rem 'Great Vibes',cursive;color:#c4003a;margin-bottom:14px}
+#texto p{font-size:1.25rem;line-height:1.5;margin-bottom:14px}
+#texto p.cita{font-style:italic;color:#8a1538;border-left:3px solid #e0123f;padding-left:12px}
+#firma{text-align:right;font:400 1.8rem 'Great Vibes',cursive;color:#c4003a}
+#btnVoz{margin-top:16px;padding:10px 18px;border:0;border-radius:20px;background:#c4003a;color:#fff;font:inherit;cursor:pointer}
+
+/* Video de fondo y botón de sonido */
+#fondoWrap{position:fixed;inset:0;opacity:0;transition:opacity 3s;background:#08000a}
+#fondoWrap.ver{opacity:1}
+#fondoWrap video{width:100%;height:100%;object-fit:cover}
+#fondoWrap::after{content:"";position:absolute;inset:0;background:rgba(8,0,10,.6)}
+@media (max-aspect-ratio:1/1){#fondoWrap video{object-fit:contain}}
+#btnMus{position:fixed;top:14px;right:14px;z-index:5;width:40px;height:40px;border:0;border-radius:50%;
+  background:#0008;color:#ff9db5;font-size:1.2rem;cursor:pointer}
+#btnMus.off{opacity:.5}
+
+/* Carta que sube mientras suena el audio, para dejar ver el video */
+#carta{transition:opacity 1.5s,top .8s,max-height .8s,translate .8s,padding .8s}
+#carta.sube{top:64px;translate:-50% 0;max-height:170px;padding:16px 24px}
+#fondoWrap::after{transition:background 1s}
+body.audio #fondoWrap::after{background:rgba(8,0,10,.15)}
